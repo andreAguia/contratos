@@ -97,10 +97,27 @@ if ($acesso) {
     $botaoVoltar->set_title('Voltar a página anterior');
     $botaoVoltar->set_accessKey('V');
     $menu1->add_link($botaoVoltar, "left");
+
+    # Relatórios
+    $imagem = new Imagem(PASTA_FIGURAS . 'print.png', null, 15, 15);
+    $botaoRel = new Button();
+    $botaoRel->set_title("Relatório dessa pesquisa");
+    $botaoRel->set_url("../relatorios/contratos.gerador.php");
+    $botaoRel->set_target("_blank");
+    $botaoRel->set_imagem($imagem);
+    $menu1->add_link($botaoRel, "right");
     $menu1->show();
 
     titulo("Gerador de Planilha Personalizada");
     br();
+
+    #$grid->fechaColuna();
+    #$grid->abreColuna(3);
+
+    tituloTable("Defina os Parâmetros");
+
+    # Define o tamanho das colunas
+    $tamColunas = 1;
 
     # Monta o formulário
     $form = new Form('?');
@@ -116,7 +133,7 @@ if ($acesso) {
     $controle->set_disabled(true);
     $controle->set_readonly(true);
     $controle->set_linha(1);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $controle->set_fieldset("Informe as Colunas:");
     $form->add_item($controle);
 
@@ -126,7 +143,7 @@ if ($acesso) {
     $controle->set_valor($postSiafe);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(1);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postModalidade', 'simnao', 'Modalidade:', 1);
@@ -136,7 +153,7 @@ if ($acesso) {
     $controle->set_autofocus(true);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(1);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postStatus', 'simnao', 'Status:', 1);
@@ -145,7 +162,7 @@ if ($acesso) {
     $controle->set_valor($postStatus);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(1);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postObjeto', 'simnao', 'Objeto:', 1);
@@ -154,7 +171,7 @@ if ($acesso) {
     $controle->set_valor($postObjeto);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(1);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postMaoDeObra', 'simnao', 'Mão Obra:', 1);
@@ -162,8 +179,8 @@ if ($acesso) {
     $controle->set_title('Mão de Obra Alocada?');
     $controle->set_valor($postMaoDeObra);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postProcesso', 'simnao', 'Processo:', 1);
@@ -171,8 +188,8 @@ if ($acesso) {
     $controle->set_title('O Processo do contrato');
     $controle->set_valor($postProcesso);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postProcessoExec', 'simnao', 'Execução:', 1);
@@ -180,8 +197,8 @@ if ($acesso) {
     $controle->set_title('O Processo de execução do contrato');
     $controle->set_valor($postProcessoExec);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postSetorReq', 'simnao', 'Requisitante:', 1);
@@ -189,8 +206,8 @@ if ($acesso) {
     $controle->set_title('O Setor Requisitante');
     $controle->set_valor($postSetorReq);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
 
     $form->add_item($controle);
     $controle = new Input('postLei', 'simnao', 'Lei:', 1);
@@ -198,8 +215,8 @@ if ($acesso) {
     $controle->set_title('A Lei do Contrato');
     $controle->set_valor($postLei);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postNaturezaDespesa', 'simnao', 'Natu.Despesa:', 1);
@@ -207,8 +224,8 @@ if ($acesso) {
     $controle->set_title('Natureza da Despesa');
     $controle->set_valor($postNaturezaDespesa);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(2);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     /*
@@ -220,8 +237,8 @@ if ($acesso) {
     $controle->set_title('A data da publicação');
     $controle->set_valor($postPublicacao);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(2);
-    $controle->set_col(1);
+    $controle->set_linha(3);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postAssinatura', 'simnao', 'Assinatura:', 1);
@@ -229,8 +246,8 @@ if ($acesso) {
     $controle->set_title('A data da Assinatura');
     $controle->set_valor($postAssinatura);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(2);
-    $controle->set_col(1);
+    $controle->set_linha(3);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postProposta', 'simnao', 'Proposta:', 1);
@@ -238,8 +255,8 @@ if ($acesso) {
     $controle->set_title('A data da proposta');
     $controle->set_valor($postProposta);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(2);
-    $controle->set_col(1);
+    $controle->set_linha(3);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postDtInicial', 'simnao', 'Data Inicial:', 1);
@@ -247,8 +264,8 @@ if ($acesso) {
     $controle->set_title('A data Inicial');
     $controle->set_valor($postDtInicial);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(2);
-    $controle->set_col(1);
+    $controle->set_linha(3);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     /*
@@ -260,8 +277,8 @@ if ($acesso) {
     $controle->set_title('O periodo, prazo e vigência tudo junto ;)');
     $controle->set_valor($postDuracao);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(4);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postPeriodo', 'simnao', 'Periodo:', 1);
@@ -269,8 +286,8 @@ if ($acesso) {
     $controle->set_title('O periodo do contrato');
     $controle->set_valor($postPeriodo);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(4);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postPrazo', 'simnao', 'Prazo:', 1);
@@ -278,8 +295,8 @@ if ($acesso) {
     $controle->set_title('o prazo do contrato');
     $controle->set_valor($postPrazo);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(4);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postVigencia', 'simnao', 'Vigencia:', 1);
@@ -287,8 +304,8 @@ if ($acesso) {
     $controle->set_title('A vigencia do contrato');
     $controle->set_valor($postVigencia);
     $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_linha(4);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postValorUltAditivo', 'simnao', 'Val.Ult.TA:', 1);
@@ -297,7 +314,7 @@ if ($acesso) {
     $controle->set_valor($postValorUltAditivo);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postValorTotal', 'simnao', 'Val.Tot:', 1);
@@ -306,7 +323,7 @@ if ($acesso) {
     $controle->set_valor($postValorTotal);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     /*
@@ -319,7 +336,7 @@ if ($acesso) {
     $controle->set_valor($postEmpresa);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postEmpresaCnpj', 'simnao', 'CNPJ:', 1);
@@ -328,7 +345,7 @@ if ($acesso) {
     $controle->set_valor($postEmpresaCnpj);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postEmpresaEmail', 'simnao', 'Emp.Email:', 1);
@@ -337,7 +354,7 @@ if ($acesso) {
     $controle->set_valor($postEmpresaEmail);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postEmpresaContato', 'simnao', 'Emp.Contato:', 1);
@@ -346,7 +363,7 @@ if ($acesso) {
     $controle->set_valor($postEmpresaContato);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(3);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     /*
@@ -359,7 +376,7 @@ if ($acesso) {
     $controle->set_valor($postComissao);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postComissaoEmail', 'simnao', 'Com.Email:', 1);
@@ -368,7 +385,7 @@ if ($acesso) {
     $controle->set_valor($postComissaoEmail);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postComissaoProcesso', 'simnao', 'Processo:', 1);
@@ -377,7 +394,7 @@ if ($acesso) {
     $controle->set_valor($postComissaoProcesso);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postComissaoPortarias', 'simnao', 'Portarias:', 1);
@@ -386,7 +403,7 @@ if ($acesso) {
     $controle->set_valor($postComissaoPortarias);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     $controle = new Input('postComissaoPresidente', 'simnao', 'Gestor/Presidente:', 1);
@@ -395,7 +412,7 @@ if ($acesso) {
     $controle->set_valor($postComissaoPresidente);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(4);
-    $controle->set_col(1);
+    $controle->set_col(2);
     $form->add_item($controle);
 
     /*
@@ -408,7 +425,7 @@ if ($acesso) {
     $controle->set_valor($postAditivosPrazo);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(5);
-    $controle->set_col(1);
+    $controle->set_col(2);
     $form->add_item($controle);
 
     /*
@@ -421,7 +438,7 @@ if ($acesso) {
     $controle->set_valor($postPgtoSaldo);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(6);
-    $controle->set_col(1);
+    $controle->set_col($tamColunas);
     $form->add_item($controle);
 
     # Pega os dados
@@ -448,7 +465,7 @@ if ($acesso) {
     $controle->set_valor($postValorPorAno);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(6);
-    $controle->set_col(1);
+    $controle->set_col(2);
     $form->add_item($controle);
 
     $controle = new Input('postValorPagoTotal', 'simnao', 'Valor Liquidado Total:', 1);
@@ -633,7 +650,7 @@ if ($acesso) {
     $controle->set_valor($parametroRequisitante);
     $controle->set_onChange('formPadrao.submit();');
     $controle->set_linha(8);
-    $controle->set_col(4);
+    $controle->set_col(7);
     $form->add_item($controle);
 
     # Lei
@@ -851,11 +868,11 @@ if ($acesso) {
     }
 
     if ($postSetorReq) {
-        $field[] = "requisitante";
+        $field[] = "idContrato";
         $label[] = "Requisitante";
         $align[] = "left";
-        $class[] = "";
-        $method[] = "";
+        $class[] = "Contrato";
+        $method[] = "exibeRequisitanteTabela";
         $function[] = "";
     }
 
@@ -1066,6 +1083,10 @@ if ($acesso) {
         $function[] = "";
     }
 
+    #################################### Monta a tabela #######################################
+    #$grid->fechaColuna();
+    #$grid->abreColuna(9);
+
     if (count($field) > 0) {
 
         # Monta o select
@@ -1117,12 +1138,20 @@ if ($acesso) {
         }
 
         # Setor Requisitante e Setores Participantes
-        if ($parametroRequisitante <> "*") {
+        if (!empty($parametroRequisitante)) {
             # Verifica se o que veio é numérico
             if (is_numeric($parametroRequisitante)) {
-                $select .= " AND setorRequisitante = {$parametroRequisitante}";
+                $select .= " AND (setorRequisitante = {$parametroRequisitante}";
+                $select .= " OR setorParticipante1 = {$parametroRequisitante}";
+                $select .= " OR setorParticipante2 = {$parametroRequisitante}";
+                $select .= " OR setorParticipante3 = {$parametroRequisitante}";
+                $select .= " OR setorParticipante4 = {$parametroRequisitante})";
             } else { # senão é uma diretoria genérica
-                $select .= " AND setorRequisitante IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}')";
+                $select .= " AND (setorRequisitante IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}')";
+                $select .= " OR setorParticipante1 IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}')";
+                $select .= " OR setorParticipante2 IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}')";
+                $select .= " OR setorParticipante3 IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}')";
+                $select .= " OR setorParticipante4 IN (SELECT idLotacao FROM uenf_grh.tblotacao WHERE tblotacao.DIR = '{$parametroRequisitante}'))";
             }
         }
 
@@ -1156,13 +1185,14 @@ if ($acesso) {
             $select .= " ORDER BY {$parametroOrdena} {$parametroOrdenaTipo}";
         }
 
-        echo $select;
+        #echo $select;
 
         $contratos = new Contratos();
         $row = $contratos->select($select);
     } else {
         $row = null;
     }
+
     br();
 
     # Cria as session para o relatório
@@ -1173,19 +1203,6 @@ if ($acesso) {
     set_session("sessionMethod", $method);
     set_session("sessionFunction", $function);
 
-    # Cria um menu
-    $menu1 = new MenuBar();
-
-    # Relatórios
-    $imagem = new Imagem(PASTA_FIGURAS . 'print.png', null, 15, 15);
-    $botaoRel = new Button();
-    $botaoRel->set_title("Relatório dessa pesquisa");
-    $botaoRel->set_url("../relatorios/contratos.gerador.php");
-    $botaoRel->set_target("_blank");
-    $botaoRel->set_imagem($imagem);
-    $menu1->add_link($botaoRel, "right");
-    $menu1->show();
-
     $tabela = new Tabela();
     $tabela->set_titulo("Planilha Personalizada para Cópia");
     $tabela->set_label($label);
@@ -1195,6 +1212,11 @@ if ($acesso) {
     $tabela->set_metodo($method);
     $tabela->set_funcao($function);
     $tabela->set_conteudo($row);
+
+//    $tabela->set_cabecalhoRelatorio(false);
+//    $tabela->set_menuRelatorio(false);
+//    $tabela->set_dataImpressao(false);
+
     $tabela->show();
 
     $grid->fechaColuna();

@@ -457,7 +457,7 @@ class Contrato {
         $conteudo = $this->getDados($idContrato);
 
         # Exemplo de link comum
-        $link = new Link(p2($conteudo["numero"], "contratoNumero"), "cadastroMembros.php?fase=editaContrato&idContrato={$idContrato}","Clique Para Acessar o Contrato");
+        $link = new Link(p2($conteudo["numero"], "contratoNumero"), "cadastroMembros.php?fase=editaContrato&idContrato={$idContrato}", "Clique Para Acessar o Contrato");
         $link->show();
 
         # Exibe os Status
@@ -1950,6 +1950,33 @@ class Contrato {
         }
 
         $painel->fecha();
+    }
+
+    ###########################################################
+
+    public function exibeRequisitanteTabela($idContrato = null) {
+
+        # Prepara Variável de retorno
+        $retorno = null;
+
+        # Pega os dados
+        $dados = $this->getDados($idContrato);
+
+        # Classe pessoa
+        $pessoal = new Pessoal();
+
+        # Setor Requisitante
+        if(!empty($dados["setorRequisitante"])){
+            $retorno .= $pessoal->get_nomeLotacao2($dados["setorRequisitante"]);
+            
+            # Setores Participantes
+            $retorno .= !empty($dados["setorParticipante1"]) ? "<br/>" . $pessoal->get_nomeLotacao2($dados["setorParticipante1"]) : "";
+            $retorno .= !empty($dados["setorParticipante2"]) ? "<br/>" . $pessoal->get_nomeLotacao2($dados["setorParticipante2"]) : "";
+            $retorno .= !empty($dados["setorParticipante3"]) ? "<br/>" . $pessoal->get_nomeLotacao2($dados["setorParticipante3"]) : "";
+            $retorno .= !empty($dados["setorParticipante4"]) ? "<br/>" . $pessoal->get_nomeLotacao2($dados["setorParticipante4"]) : "";
+        } 
+        
+        return $retorno;
     }
 
     ###########################################################

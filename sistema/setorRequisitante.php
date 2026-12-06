@@ -62,7 +62,7 @@ if ($acesso) {
 
             $select = "SELECT numero,
                       requisitante,
-                      setorRequisitante,
+                      idContrato,
                       idContrato
                  FROM tbcontrato ";
             $contratos = new Contratos();
@@ -75,6 +75,9 @@ if ($acesso) {
             $tabela->set_width([20, 35, 35]);
             $tabela->set_align(["center", "left", "left"]);
 
+            $tabela->set_classe([null, null, "Contrato"]);
+            $tabela->set_metodo([null, null, "exibeRequisitanteTabela"]);
+
             $tabela->set_editar('?fase=editaContrato&id=');
             $tabela->set_editarBotao("bullet_edit.png");
             $tabela->set_idCampo('idContrato');
@@ -83,8 +86,8 @@ if ($acesso) {
             break;
 
         case "editaContrato" :
-            loadPage("cadastroRequisitante.php?i=true");            
-            set_session("origem","setorRequisitante.php");
+            loadPage("cadastroRequisitante.php?i=true");
+            set_session("origem", "setorRequisitante.php");
             break;
     }
 
