@@ -157,6 +157,7 @@ if ($acesso) {
                                 idComissao
                            FROM tbcomissao JOIN uenf_grh.tbservidor USING(idServidor)
                                            JOIN uenf_grh.tbpessoa USING(idPessoa)
+                                      LEFT JOIN tbcontrato USING (idContrato)     
                           WHERE TRUE";
 
             # Membro
@@ -189,8 +190,10 @@ if ($acesso) {
                             idContrato,
                             idComissao
                        FROM tbcomissao JOIN tbmembroexterno USING (idMembroExterno)
+                                  LEFT JOIN tbcontrato USING (idContrato)
                        WHERE TRUE";
-            # Membro
+            
+            # Membro e objeto
             if (!empty($parametroMembro)) {
                 $select .= " AND tbmembroexterno.nome like '%{$parametroMembro}%'";
             }
