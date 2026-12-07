@@ -499,6 +499,23 @@ class Aditivo {
         return date_to_php($conteudo["dtFinal"]);
     }
 
+    #####################################################################################
+
+    public function getDtInicial($idAditivo) {
+
+        # Verifica se foi informado o id
+        if (vazio($idAditivo)) {
+            alert("É necessário informar o id do Aditivo.");
+            return;
+        }
+
+        # Pega os dados
+        $conteudo = $this->getDados($idAditivo);
+
+        # Retorna a data Final
+        return date_to_php($conteudo["dtInicial"]);
+    }
+
     ##############################################################
 
     /*

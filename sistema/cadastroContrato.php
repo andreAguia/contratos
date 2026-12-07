@@ -680,7 +680,7 @@ if ($acesso) {
                 $botao = new Button("Estatística", "estatistica.php");
                 $botao->set_title("Estatística");
                 $botao->set_class("button secondary");
-                #$menu1->add_link($botao, "right");
+                $menu1->add_link($botao, "right");
                 
                 # Checklist
                 $botao = new Button("Checklist", "cadastroChecklist.php");

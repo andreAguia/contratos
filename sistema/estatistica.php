@@ -26,6 +26,9 @@ if ($acesso) {
         $intra->registraLog($idUsuario, $data, $atividade, null, null, 7);
     }
 
+    # Verifica a fase do programa
+    $fase = get('fase');
+
     # Pega os parâmetros
     $ano = post('ano', get_session('ano', '-- Todos --'));
 
@@ -61,59 +64,95 @@ if ($acesso) {
     $grid = new Grid("center");
     $grid->abreColuna(8);
 
-    # Formulário de Pesquisa
-    $form = new Form('?');
+    ################################################################
+    switch ($fase) {
+        case "":
+            br(8);
+            aguarde();
+            br();
 
-    # Cria um array com os anos possíveis
-    $anoInicial = 1999;
-    $anoAtual = date('Y');
-    $anoExercicio = arrayPreenche($anoInicial, $anoAtual + 2, "d");
-    array_unshift($anoExercicio, '-- Todos --');
+            # Limita a tela
+            $grid1 = new Grid("center");
+            $grid1->abreColuna(5);
+            p("Aguarde...", "center");
+            $grid1->fechaColuna();
+            $grid1->fechaGrid();
 
-    $controle = new Input('ano', 'combo', 'Ano Exercício:', 1);
-    $controle->set_size(8);
-    $controle->set_title('Filtra por Ano exercício');
-    $controle->set_array($anoExercicio);
-    $controle->set_valor(date("Y"));
-    $controle->set_valor($ano);
-    $controle->set_onChange('formPadrao.submit();');
-    $controle->set_linha(1);
-    $controle->set_col(2);
-    $controle->set_autofocus(true);
-    $form->add_item($controle);
+            loadPage('?fase=listar');
+            break;
 
-    $form->show();
-    
-    # Trata o ano
-    if($ano == '-- Todos --'){
-        $ano = null;
+        ################################################################
+
+        case "listar":
+
+            # Formulário de Pesquisa
+            $form = new Form('?');
+
+            # Cria um array com os anos possíveis
+            $anoInicial = 1999;
+            $anoAtual = date('Y');
+            $anoExercicio = arrayPreenche($anoInicial, $anoAtual + 2, "d");
+            array_unshift($anoExercicio, '-- Todos --');
+
+            $controle = new Input('ano', 'combo', 'Ano Exercício:', 1);
+            $controle->set_size(8);
+            $controle->set_title('Filtra por Ano exercício');
+            $controle->set_array($anoExercicio);
+            $controle->set_valor(date("Y"));
+            $controle->set_valor($ano);
+            $controle->set_onChange('formPadrao.submit();');
+            $controle->set_linha(1);
+            $controle->set_col(2);
+            $controle->set_autofocus(true);
+            $form->add_item($controle);
+
+            $form->show();
+
+            # Trata o ano
+            if ($ano == '-- Todos --') {
+                $ano = null;
+            }
+
+            # Monta o array
+            $array = [
+                ["Contratos Vigentes (Ativos)",
+                    $estatistica->get_numContratosAtivosPorAno($ano),
+                    formataMoeda($estatistica->get_valorTotalContratosAtivosPorAno($ano)),
+                    ["contratosAtivos", $ano],
+                ],
+                ["Contratos Encerrados",
+                    $estatistica->get_numContratosEncerradosPorAno($ano),
+                    formataMoeda($estatistica->get_valorTotalContratosEncerradosPorAno($ano)),
+                    ["contratosEncerrados", $ano]
+                ],
+                ["Contratos Renovados",
+                    $estatistica->get_numContratosRenovadosPorAno($ano),
+                    "--",
+                   ["contratosRenovados", $ano]
+                ],
+            ];
+
+            # Tabela
+            $tabela = new Tabela();
+            $tabela->set_titulo("Estatísticas dos Contratos");
+            if (!empty($ano)) {
+                $tabela->set_subtitulo($ano);
+            } else {
+                $tabela->set_subtitulo("Todos os Anos");
+            }
+            $tabela->set_conteudo($array);
+            $tabela->set_label(["Indicador Solicitado", "Quantidade", "Valor", "Ver"]);
+            $tabela->set_width([50, 20, 20, 10]);
+            $tabela->set_align(["left"]);
+
+            $tabela->set_classe([null, null, null, "EstatisticaContrato"]);
+            $tabela->set_metodo([null, null, null, "verRelatorio"]);
+
+            $tabela->show();
+            break;
+
+        ################################################################
     }
-
-    # Monta o array
-    $array = [
-        ["Contratos Vigentes (Ativos)",
-            $estatistica->get_numContratosAtivosPorAno($ano),
-            formataMoeda($estatistica->get_valorTotalContratosAtivosPorAno($ano)),
-        ],
-        ["Contratos Encerrados",
-            $estatistica->get_numContratosEncerradosPorAno($ano),
-            formataMoeda($estatistica->get_valorTotalContratosEncerradosPorAno($ano)),
-        ],
-    ];
-
-    # Tabela
-    $tabela = new Tabela();
-    $tabela->set_titulo("Estatísticas dos Contratos");
-    if (!empty($ano)) {
-        $tabela->set_subtitulo($ano);
-    }else{
-        $tabela->set_subtitulo("Todos os Anos");
-    }
-    $tabela->set_conteudo($array);
-    $tabela->set_label(["Indicador Solicitado", "Quantidade", "Valor"]);
-    $tabela->set_width([60, 20, 20]);
-    $tabela->set_align(["left", "center", "center"]);
-    $tabela->show();
 
     $grid->fechaColuna();
     $grid->fechaGrid();
