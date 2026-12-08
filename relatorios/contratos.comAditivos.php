@@ -18,6 +18,8 @@ if ($acesso) {
 
     # Conecta ao Banco de Dados
     $contratos = new Contratos();
+    $contrato = new Contrato();
+    $aditivo = new Aditivo();
 
     # Começa uma nova página
     $page = new Page();
@@ -43,7 +45,17 @@ if ($acesso) {
                 WHERE idStatus = 1
              ORDER BY year(dtInicial), numero";
 
-    $resumo = $contratos->select($select);
+    # Pega os contratos
+    $row = $contratos->select($select);
+
+    # Percorre os contratos
+    foreach ($row as $item) {
+
+        # Verifica se está pŕóxima de chegar (180 dias)
+        if ($aditivo->temAditivo($item[0])) {
+            $resumo[] = $item;
+        }
+    }
 
     # Monta o Relatório
     $relatorio = new Tabela();
