@@ -40,6 +40,7 @@ if ($acesso) {
                       objeto,
                       idContrato,
                       idContrato,
+                      idContrato,
                       idContrato
                  FROM tbcontrato 
                 WHERE idStatus = 1
@@ -59,19 +60,19 @@ if ($acesso) {
 
     # Monta o Relatório
     $relatorio = new Tabela();
-    $relatorio->set_titulo("Contratos Vigentes");
+    $relatorio->set_titulo("Contratos ATIVOS com Aditivo");
     #$relatorio->set_cabecalhoGerencia("Setor de Contratos");
 
     $relatorio->set_conteudo($resumo);
-    $relatorio->set_label(["Contrato", "Status", "Objeto", "Data Inicial", "Vigência", "Valor"]);
+    $relatorio->set_label(["Contrato", "Status", "Objeto", "Data Inicial", "Vigência", "Num. Aditivos", "Valor"]);
 
     $relatorio->set_width([10, 15, 15, 15, 15, 15]);
     $relatorio->set_align(["center", "center", "left"]);
     #$relatorio->set_bordaInterna(true);
-    $relatorio->set_colunaSomatorio(5);
+    $relatorio->set_colunaSomatorio(6);
 
-    $relatorio->set_classe(["Contrato", "Contrato", null, "Contrato", "Contrato", "Contrato"]);
-    $relatorio->set_metodo(["getNumero", "getStatus", null, "getDtInicial", "getVigencia", "getValorTotal"]);
+    $relatorio->set_classe(["Contrato", "Contrato", null, "Contrato", "Contrato", "Aditivo", "Contrato"]);
+    $relatorio->set_metodo(["getNumero", "getStatus", null, "getDtInicial", "getVigencia", "get_numAditivos", "getValorTotal"]);
     #$relatorio->set_funcao([null, null, null, null, null, "formataMoeda"]);
     $relatorio->set_funcaoSomatorio("formataMoeda");
 

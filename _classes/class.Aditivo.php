@@ -81,15 +81,40 @@ class Aditivo {
         }
 
         # Pega os dados
-        $select = 'SELECT idAditivo
+        $select = "SELECT idAditivo
                      FROM tbaditivo
-                    WHERE idContrato = ' . $idContrato;
+                    WHERE idContrato = {$idContrato}";
 
         if ($contratos->count($select) > 0) {
             return true;
         } else {
             return false;
         }
+    }
+
+    ##############################################################
+
+    /*
+     * Informa se o contrato tem  ou não aditivo
+     */
+
+    public function get_numAditivos($idContrato = null) {
+
+        # Conecta ao Banco de Dados
+        $contratos = new Contratos();
+
+        # Verifica se foi informado
+        if (empty($idContrato)) {
+            alert("É necessário informar o id do Contrato.");
+            return;
+        }
+
+        # Pega os dados
+        $select = "SELECT idAditivo
+                     FROM tbaditivo
+                    WHERE idContrato = {$idContrato}";
+
+        return $contratos->count($select);
     }
 
     ##############################################################
