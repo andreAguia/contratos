@@ -24,8 +24,13 @@ if ($acesso) {
     $page = new Page();
     $page->iniciaPagina();
 
+    # Limita o tamanho da tela
+    $grid = new Grid();
+    $grid->abreColuna(12);
+    br();
+
     # Pega os parâmetros
-    $ano = get_session('ano');
+    $ano = get('ano');
 
     ######
     # Pega os dados
@@ -47,8 +52,8 @@ if ($acesso) {
         $resumo = $contratos->select($select);
     } else {
         # Retira o que iniciaram depois
-        $select .= " AND (SUBSTRING(numero,-4) <= {$ano} OR YEAR(dtInicial) <= {$ano})";
-        $select .= " ORDER BY year(dtInicial), numero";
+        $select .= " AND YEAR(dtInicial) <= {$ano}
+                ORDER BY numero";
 
         # Pega os contratos
         $row = $contratos->select($select);
@@ -68,14 +73,14 @@ if ($acesso) {
 
     # Monta o Relatório
     $relatorio = new Tabela();
-    $relatorio->set_titulo("Contratos Encerrados Por Ano de Encerramento");
-    $relatorio->set_subtitulo($ano);
+    $relatorio->set_titulo("Contratos Encerrados em {$ano}");
+    $relatorio->set_subtitulo("Ordenados pelo Número do Contrato");
     #s$relatorio->set_cabecalhoGerencia("Setor de Contratos");
 
     $relatorio->set_conteudo($resumo);
     $relatorio->set_label(["Contrato", "Status", "Objeto", "Data Inicial", "Vigência", "Valor"]);
 
-    $relatorio->set_width([10, 15, 15, 15, 15, 15]);
+    $relatorio->set_width([10, 15, 40, 10, 10, 15]);
     $relatorio->set_align(["center", "center", "left"]);
     #$relatorio->set_bordaInterna(true);
     $relatorio->set_colunaSomatorio(5);
@@ -83,8 +88,12 @@ if ($acesso) {
     $relatorio->set_classe(["Contrato", "Contrato", null, "Contrato", "Contrato", "Contrato"]);
     $relatorio->set_metodo(["getNumero", "getStatus", null, "getDtInicial", "getVigencia", "getValorTotal"]);
     #$relatorio->set_funcao([null, null, null, null, null, "formataMoeda"]);
+    $relatorio->set_funcaoSomatorio("formataMoeda");
 
     $relatorio->show();
+
+    $grid->fechaColuna();
+    $grid->fechaGrid();
 
     $page->terminaPagina();
 }

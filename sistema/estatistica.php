@@ -30,7 +30,7 @@ if ($acesso) {
     $fase = get('fase');
 
     # Pega os parâmetros
-    $ano = post('ano', get_session('ano', '-- Todos --'));
+    $ano = post('ano', get_session('ano', date("Y")));
 
     # Joga os parâmetros par as sessions
     set_session('ano', $ano);
@@ -92,7 +92,6 @@ if ($acesso) {
             $anoInicial = 1999;
             $anoAtual = date('Y');
             $anoExercicio = arrayPreenche($anoInicial, $anoAtual + 2, "d");
-            array_unshift($anoExercicio, '-- Todos --');
 
             $controle = new Input('ano', 'combo', 'Ano Exercício:', 1);
             $controle->set_size(8);
@@ -108,45 +107,50 @@ if ($acesso) {
 
             $form->show();
 
-            # Trata o ano
-            if ($ano == '-- Todos --') {
-                $ano = null;
-            }
-
             # Monta o array
             $array = [
-                ["Contratos Vigentes (Ativos)",
-                    $estatistica->get_numContratosAtivosPorAno($ano),
-                    formataMoeda($estatistica->get_valorTotalContratosAtivosPorAno($ano)),
-                    ["contratosAtivos", $ano],
+                ["Contratos Vigentes",
+                    "São os contratos ATIVOS na data atual",
+                    $estatistica->get_numContratosVigentes(),
+                    formataMoeda($estatistica->get_valorTotalContratosVigentes()),
+                    ["contratosVigentes", null],
+                ],
+                ["Contratos Celebrados",
+                    "São contratos ATIVOS ou INATIVOS iniciados em {$ano}",
+                    $estatistica->get_numContratosCelebradosPorAno($ano),
+                    formataMoeda($estatistica->get_valorTotalContratosCelebradosPorAno($ano)),
+                    ["contratosCelebrados", $ano],
                 ],
                 ["Contratos Encerrados",
+                    "São contratos INATIVOS encerrados em {$ano}",
                     $estatistica->get_numContratosEncerradosPorAno($ano),
                     formataMoeda($estatistica->get_valorTotalContratosEncerradosPorAno($ano)),
                     ["contratosEncerrados", $ano]
                 ],
                 ["Contratos Renovados",
+                    "São os contratos renovados / prorrogados em {$ano}",
                     $estatistica->get_numContratosRenovadosPorAno($ano),
                     "--",
-                   ["contratosRenovados", $ano]
+                    ["contratosRenovados", $ano]
+                ],
+                ["Contratos Próximos do Vencimento",
+                    "São os contratos Com até 180 dias para terminar",
+                    $estatistica->get_numContratosProximoVencimento(),
+                    "--",
+                    ["contratosProximosVencimentos", null]
                 ],
             ];
 
             # Tabela
             $tabela = new Tabela();
             $tabela->set_titulo("Estatísticas dos Contratos");
-            if (!empty($ano)) {
-                $tabela->set_subtitulo($ano);
-            } else {
-                $tabela->set_subtitulo("Todos os Anos");
-            }
             $tabela->set_conteudo($array);
-            $tabela->set_label(["Indicador Solicitado", "Quantidade", "Valor", "Ver"]);
-            $tabela->set_width([50, 20, 20, 10]);
-            $tabela->set_align(["left"]);
+            $tabela->set_label(["Indicador Solicitado", "Descrição", "Quantidade", "Valor", "Ver"]);
+            $tabela->set_width([20, 40, 15, 15, 10]);
+            $tabela->set_align(["left", "left"]);
 
-            $tabela->set_classe([null, null, null, "EstatisticaContrato"]);
-            $tabela->set_metodo([null, null, null, "verRelatorio"]);
+            $tabela->set_classe([null, null, null, null, "EstatisticaContrato"]);
+            $tabela->set_metodo([null, null, null, null, "verLista"]);
 
             $tabela->show();
             break;

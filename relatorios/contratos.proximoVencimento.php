@@ -18,13 +18,16 @@ if ($acesso) {
 
     # Conecta ao Banco de Dados
     $contratos = new Contratos();
+    $contrato = new Contrato();
 
     # Começa uma nova página
     $page = new Page();
     $page->iniciaPagina();
 
-    # Pega os parâmetros
-    $ano = get_session('ano');
+    # Limita o tamanho da tela
+    $grid = new Grid();
+    $grid->abreColuna(12);
+    br();
 
     ######
     # Pega os dados
@@ -35,37 +38,47 @@ if ($acesso) {
                       idContrato,
                       idContrato
                  FROM tbcontrato 
-                WHERE idStatus = 1";
+                WHERE idStatus = 1
+             ORDER BY numero";
 
-    # Coloca o ano no filtro
-    if (!empty($ano)) {
-        $select .= " AND (SUBSTRING(numero,-4) = {$ano} OR YEAR(dtInicial) = {$ano})";
+    # Pega os contratos
+    $row = $contratos->select($select);
+
+    # Percorre os contratos
+    foreach ($row as $item) {
+
+        # Pega a data de vigência deste contrato
+        $dtVigência = $contrato->getVigencia($item[0]);
+
+        # Verifica se está pŕóxima de chegar (180 dias)
+        if (estaProximaDeChegar($dtVigência, 180)) {
+            $resumo[] = $item;
+        }
     }
-
-
-    $select .= " ORDER BY year(dtInicial), numero";
-
-    $resumo = $contratos->select($select);
 
     # Monta o Relatório
     $relatorio = new Tabela();
-    $relatorio->set_titulo("Contratos Ativos Por Ano de Início");
-    $relatorio->set_subtitulo($ano);
-    #$relatorio->set_cabecalhoGerencia("Setor de Contratos");
+    $relatorio->set_titulo("Contratos Próximos do Vencimento");
+    $relatorio->set_subtitulo("Ordenados pelo Número do Contrato");
+    #s$relatorio->set_cabecalhoGerencia("Setor de Contratos");
 
     $relatorio->set_conteudo($resumo);
     $relatorio->set_label(["Contrato", "Status", "Objeto", "Data Inicial", "Vigência", "Valor"]);
 
-    $relatorio->set_width([10, 15, 15, 15, 15, 15]);
+    $relatorio->set_width([10, 15, 40, 10, 10, 15]);
     $relatorio->set_align(["center", "center", "left"]);
     #$relatorio->set_bordaInterna(true);
-    $relatorio->set_colunaSomatorio(5);
+    #$relatorio->set_colunaSomatorio(5);
 
     $relatorio->set_classe(["Contrato", "Contrato", null, "Contrato", "Contrato", "Contrato"]);
     $relatorio->set_metodo(["getNumero", "getStatus", null, "getDtInicial", "getVigencia", "getValorTotal"]);
     #$relatorio->set_funcao([null, null, null, null, null, "formataMoeda"]);
+    $relatorio->set_funcaoSomatorio("formataMoeda");
 
     $relatorio->show();
+
+    $grid->fechaColuna();
+    $grid->fechaGrid();
 
     $page->terminaPagina();
 }
