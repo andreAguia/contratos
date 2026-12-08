@@ -108,13 +108,42 @@ if ($acesso) {
             $form->show();
 
             # Monta o array
-            $array = [
+            $array1 = [
                 ["Contratos Vigentes",
                     "São os contratos ATIVOS na data atual",
                     $estatistica->get_numContratosVigentes(),
                     formataMoeda($estatistica->get_valorTotalContratosVigentes()),
                     ["contratosVigentes", null],
                 ],
+                ["Contratos Com Aditivos",
+                    "São contratos ATIVOS com algum aditivo",
+                    $estatistica->get_numContratosComAditivos(),
+                    formataMoeda($estatistica->get_valorTotalContratosComAditivos()),
+                    ["contratosComAditivo", null]
+                ],
+                ["Contratos Próximos do Vencimento",
+                    "São os contratos Com até 180 dias (6 meses) para terminar",
+                    $estatistica->get_numContratosProximoVencimento(),
+                    "--",
+                    ["contratosProximosVencimentos", null]
+                ],
+            ];
+
+            # Tabela 1
+            $tabela = new Tabela();
+            $tabela->set_titulo("Estatísticas dos Contratos");
+            $tabela->set_subtitulo("Independente do Ano");
+            $tabela->set_conteudo($array1);
+            $tabela->set_label(["Indicador Solicitado", "Descrição", "Quantidade", "Valor", "Ver"]);
+            $tabela->set_width([25, 35, 15, 15, 10]);
+            $tabela->set_align(["left", "left"]);
+
+            $tabela->set_classe([null, null, null, null, "EstatisticaContrato"]);
+            $tabela->set_metodo([null, null, null, null, "verLista"]);
+
+            $tabela->show();
+
+            $array2 = [
                 ["Contratos Celebrados",
                     "São contratos ATIVOS ou INATIVOS iniciados em {$ano}",
                     $estatistica->get_numContratosCelebradosPorAno($ano),
@@ -133,20 +162,15 @@ if ($acesso) {
                     "--",
                     ["contratosRenovados", $ano]
                 ],
-                ["Contratos Próximos do Vencimento",
-                    "São os contratos Com até 180 dias para terminar",
-                    $estatistica->get_numContratosProximoVencimento(),
-                    "--",
-                    ["contratosProximosVencimentos", null]
-                ],
             ];
 
-            # Tabela
+            # Tabela 2
             $tabela = new Tabela();
             $tabela->set_titulo("Estatísticas dos Contratos");
-            $tabela->set_conteudo($array);
+            $tabela->set_subtitulo("Ano: {$ano}");
+            $tabela->set_conteudo($array2);
             $tabela->set_label(["Indicador Solicitado", "Descrição", "Quantidade", "Valor", "Ver"]);
-            $tabela->set_width([20, 40, 15, 15, 10]);
+            $tabela->set_width([25, 35, 15, 15, 10]);
             $tabela->set_align(["left", "left"]);
 
             $tabela->set_classe([null, null, null, null, "EstatisticaContrato"]);

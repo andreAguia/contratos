@@ -75,16 +75,13 @@ class Aditivo {
         $contratos = new Contratos();
 
         # Verifica se foi informado
-        if (vazio($idContrato)) {
+        if (empty($idContrato)) {
             alert("É necessário informar o id do Contrato.");
             return;
         }
 
         # Pega os dados
-        $select = 'SELECT * ,
-                          IF(tipoPrazo = 2,
-                          SUBDATE(ADDDATE(dtInicial, INTERVAL prazo MONTH), INTERVAL 1 DAY),
-                          ADDDATE(dtInicial, INTERVAL prazo-1 DAY)) as dtFinal
+        $select = 'SELECT idAditivo
                      FROM tbaditivo
                     WHERE idContrato = ' . $idContrato;
 

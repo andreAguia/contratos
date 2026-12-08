@@ -52,6 +52,11 @@ class EstatisticaContrato {
             $link->set_imagem(PASTA_FIGURAS_GERAIS . "olho.png", 20, 20);
             $link->set_target("_blank");
             $link->show();
+        } elseif ($array[0] == "contratosComAditivo") {
+            $link = new Link(null, ",,/../../relatorios/contratos.comAditivos.php", "Ver a listagem");
+            $link->set_imagem(PASTA_FIGURAS_GERAIS . "olho.png", 20, 20);
+            $link->set_target("_blank");
+            $link->show();
         } elseif ($array[0] == "contratosProximosVencimentos") {
             $link = new Link(null, ",,/../../relatorios/contratos.proximoVencimento.php", "Ver a listagem");
             $link->set_imagem(PASTA_FIGURAS_GERAIS . "olho.png", 20, 20);
@@ -386,6 +391,93 @@ class EstatisticaContrato {
 
         # Retorno
         return $contador;
+    }
+
+    ##############################################################
+    ##############################################################
+
+    /*
+     * Contratos Com Aditivos
+     * 
+     * São contratos ATIVOS com algum aditivo
+     * 
+     */
+
+    public function get_numContratosComAditivos() {
+
+        /**
+         * Informa o número de contratos celebrados em um ano determinado
+         *
+         * @param $ano integer null O ano. Se for null todos os anos
+         *
+         * @syntax $EstatisticaContrato->get_numContratosAtivosPorAno([$ano]);
+         */
+        # Conecta ao Banco de Dados
+        $contratos = new Contratos();
+        $aditivo = new Aditivo();
+
+        # Inicia a variável contador
+        $contador = 0;
+
+        # Monta o Select
+        $select = "SELECT idContrato                     
+                     FROM tbcontrato
+                    WHERE idStatus = 1";
+
+        # Pega os contratos
+        $row = $contratos->select($select);
+
+        # Percorre os contratos
+        foreach ($row as $item) {
+
+            # Verifica se está pŕóxima de chegar (180 dias)
+            if ($aditivo->temAditivo($item[0])) {
+                $contador++;
+            }
+        }
+
+        # Retorno
+        return $contador;
+    }
+
+    ##############################################################
+    
+    public function get_valorTotalContratosComAditivos() {
+
+        /**
+         * Informa o número de contratos celebrados em um ano determinado
+         *
+         * @param $ano integer null O ano. Se for null todos os anos
+         *
+         * @syntax $EstatisticaContrato->get_numContratosAtivosPorAno([$ano]);
+         */
+        # Conecta ao Banco de Dados
+        $contratos = new Contratos();
+        $contrato = new Contrato();
+        $aditivo = new Aditivo();
+
+        # Inicia a variável contador
+        $somatorio = 0;
+
+        # Monta o Select
+        $select = "SELECT idContrato                     
+                     FROM tbcontrato
+                    WHERE idStatus = 1";
+
+        # Pega os contratos
+        $row = $contratos->select($select);
+
+        # Percorre os contratos
+        foreach ($row as $item) {
+
+            # Verifica se está pŕóxima de chegar (180 dias)
+            if ($aditivo->temAditivo($item[0])) {
+                $somatorio += $contrato->getValorTotal($item[0]);
+            }
+        }
+
+        # Retorno
+        return $somatorio;
     }
 
     ##############################################################

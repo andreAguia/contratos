@@ -36,9 +36,7 @@ if ($acesso) {
     $select = "SELECT idContrato,
                       idAditivo,
                       tbaditivo.objeto,
-                      idContrato,
-                      idContrato,
-                      idContrato
+                      idAditivo
                  FROM tbcontrato LEFT JOIN tbaditivo USING(idContrato)
                 WHERE YEAR(tbaditivo.dtInicial) = {$ano}
                       AND (
